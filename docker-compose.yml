@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      JWT_SECRET: ${JWT_SECRET:-CHANGE_ME_MIN_32_CHARS_LONG_RANDOM_SECRET_KEY}
+      BRIDGE_SECRET: ${BRIDGE_SECRET:-CHANGE_ME_LOCAL_WHATSAPP_BRIDGE_SECRET}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost,http://localhost:5173}
+      ACTUATOR_PASS: ${ACTUATOR_PASS:-CHANGE_ME_ACTUATOR_PASSWORD}
+      MAIL_ENABLED: ${MAIL_ENABLED:-false}
+      SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-noreply@aeroline.com}
+    volumes:
+      - ./data:/app/data
+      - ./tickets:/app/tickets
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

@@ -1,0 +1,7 @@
+# Format: busId|busName|busType|source|destination|depTime|arrTime|fare|totalSeats|status|operatorId
+BUS-101|Aeroline Deccan Express|AC Seater|Mumbai|Pune|06:30 AM|10:30 AM|450.00|40|ACTIVE|
+BUS-102|Aeroline Deccan Sleeper|AC Sleeper|Mumbai|Pune|11:00 PM|05:00 AM|800.00|36|ACTIVE|
+BUS-103|Aeroline Konkan Special|AC Seater|Pune|Goa|07:00 AM|05:30 PM|1100.00|44|ACTIVE|
+BUS-104|Aeroline Capital Cruiser|AC Sleeper|Mumbai|Bengaluru|04:00 PM|08:00 AM|1850.00|36|ACTIVE|
+BUS-105|Aeroline Gujarat Express|AC Seater|Mumbai|Surat|08:00 AM|01:30 PM|600.00|40|ACTIVE|
+BUS-106|Aeroline Heritage Rider|Non-AC Seater|Pune|Nashik|09:00 AM|02:00 PM|350.00|48|ACTIVE|

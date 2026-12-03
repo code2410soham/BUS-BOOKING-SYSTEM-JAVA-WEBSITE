@@ -10,3 +10,13 @@ compile_commands.json
 .vscode/
 *.csv
 *.log
+.env
+.env.*
+!.env.example
+data/
+*.class
+target/
+node_modules/
+dist/
+.wwebjs_auth/
+.wwebjs_cache/

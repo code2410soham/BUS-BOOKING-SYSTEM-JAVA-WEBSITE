@@ -1,0 +1,30 @@
+# ==============================================================================
+# AEROLINE TRAVELS - TEMPORAL ACCESS CONTROL CONFIGURATION (TRBAC) TEMPLATE
+# ==============================================================================
+# Configures role-based working days, operational shifts, and cutoff windows.
+# Copy this file to 'temporal_config.properties' in the application root directory.
+# ==============================================================================
+
+# Booking Operator Shift Hours (24-hour format: 06:00 to 23:00)
+operator.start.hour=6
+operator.start.minute=0
+operator.end.hour=23
+operator.end.minute=0
+
+# Booking Operator Operating Days (Comma-separated uppercase day names)
+operator.allowed.days=MONDAY,TUESDAY,WEDNESDAY,THURSDAY,FRIDAY,SATURDAY,SUNDAY
+
+# Max Advance Booking Horizon in Days (e.g. 60 days into future)
+booking.advance.max.days=60
+
+# Booking Cutoff Window (Minutes prior to departure when new bookings are closed)
+booking.cutoff.minutes=30
+
+# Cancellation Cutoff Window (Hours prior to departure when cancellations are locked)
+cancellation.cutoff.hours=2
+
+# Rescheduling Cutoff Window (Hours prior to departure when rescheduling is locked)
+reschedule.cutoff.hours=4
+
+# Emergency 24/7 Policy Override (true = bypass all TRBAC restrictions; false = enforce)
+emergency.override.24x7=false

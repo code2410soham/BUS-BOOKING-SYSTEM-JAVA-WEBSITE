@@ -1,0 +1,3 @@
+# Format: cancelRef|bookingId|username|originalFare|refundAmount|refundStatus|timestamp|reason
+# Example schema:
+# CXL-10001|TXN-10001|passenger|945.00|850.50|PROCESSED|2026-11-24 14:30:00|Travel plan change

@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-offwhite text-charcoal min-h-screen;
+  }
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent hover:bg-accent-dark text-white px-5 py-2.5 rounded text-sm font-semibold
+           transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-white hover:bg-slate-50 text-charcoal border border-slate-200 px-5 py-2.5 rounded text-sm font-medium
+           transition-colors focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded text-sm font-semibold
+           transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .input-field {
+    @apply w-full border border-slate-200 rounded px-3 py-2.5 text-sm text-charcoal
+           placeholder-slate-400 bg-white
+           focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent
+           transition-colors;
+  }
+  .label {
+    @apply block text-xs font-medium text-slate-600 mb-1 uppercase tracking-wide;
+  }
+  .card {
+    @apply bg-white rounded-lg border border-slate-100 shadow-sm;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold;
+  }
+  .badge-success  { @apply badge bg-emerald-50 text-emerald-700; }
+  .badge-warning  { @apply badge bg-amber-50 text-amber-700; }
+  .badge-danger   { @apply badge bg-red-50 text-red-700; }
+  .badge-info     { @apply badge bg-blue-50 text-blue-700; }
+  .badge-neutral  { @apply badge bg-slate-100 text-slate-600; }
+
+  .section-title {
+    @apply text-xl font-semibold text-charcoal;
+  }
+  .page-title {
+    @apply text-2xl font-bold text-charcoal;
+  }
+}

@@ -1,0 +1,16 @@
+# ==============================================================================
+# AEROLINE TRAVELS - WHATSAPP TICKET DELIVERY CONFIGURATION TEMPLATE
+# ==============================================================================
+# Default local delivery uses installed WhatsApp Desktop protocol (whatsapp://send?phone=...&text=...)
+# and background automation with zero external dependencies and zero paid API costs.
+# Copy this file to 'whatsapp_config.properties' in the application root directory.
+# ==============================================================================
+
+# Optional Cloud API credentials (disabled by default; uses local desktop delivery)
+# whatsapp.api.token=YOUR_META_WHATSAPP_PERMANENT_ACCESS_TOKEN
+# whatsapp.phone.number.id=YOUR_META_PHONE_NUMBER_ID
+
+# Optional Twilio credentials (disabled by default)
+# twilio.account.sid=YOUR_TWILIO_ACCOUNT_SID
+# twilio.auth.token=YOUR_TWILIO_AUTH_TOKEN
+# twilio.whatsapp.from=+14155238886
