@@ -16,5 +16,7 @@ public interface TicketStorageService {
 
     boolean exists(String objectKey);
 
+    boolean deleteObject(String objectKey);
+
     Optional<String> generatePresignedGetUrl(String objectKey, int expirySeconds);
 }

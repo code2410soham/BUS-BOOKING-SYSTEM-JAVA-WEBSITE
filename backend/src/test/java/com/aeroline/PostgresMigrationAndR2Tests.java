@@ -208,6 +208,12 @@ class PostgresMigrationAndR2Tests {
                     ex.close();
                     return;
                 }
+                if ("DELETE".equals(method)) {
+                    byte[] removed = store.remove(key);
+                    ex.sendResponseHeaders(removed != null ? 200 : 404, -1);
+                    ex.close();
+                    return;
+                }
             }
             ex.sendResponseHeaders(404, -1);
             ex.close();
@@ -232,6 +238,11 @@ class PostgresMigrationAndR2Tests {
             // Missing file handling
             assertFalse(supabase.exists("tickets/missing.pdf"));
             assertTrue(supabase.getObject("tickets/missing.pdf").isEmpty());
+
+            // Delete object handling
+            assertTrue(supabase.deleteObject("tickets/ticket_TXN-SUP1.pdf"));
+            assertFalse(supabase.exists("tickets/ticket_TXN-SUP1.pdf"));
+            assertFalse(supabase.deleteObject("tickets/ticket_TXN-SUP1.pdf"));
         } finally {
             server.stop(0);
         }

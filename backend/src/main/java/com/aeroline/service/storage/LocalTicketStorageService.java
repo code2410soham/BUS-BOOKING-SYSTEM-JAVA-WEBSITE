@@ -57,6 +57,16 @@ public class LocalTicketStorageService implements TicketStorageService {
     }
 
     @Override
+    public boolean deleteObject(String objectKey) {
+        try {
+            File target = resolveSafe(objectKey);
+            return target.exists() && target.delete();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    @Override
     public Optional<String> generatePresignedGetUrl(String objectKey, int expirySeconds) {
         return Optional.empty();
     }

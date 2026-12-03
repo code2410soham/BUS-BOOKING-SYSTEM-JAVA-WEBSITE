@@ -5,6 +5,7 @@ services:
     dockerfilePath: ./Dockerfile.render
     dockerContext: .
     plan: free
+    region: ohio
     healthCheckPath: /actuator/health
     autoDeploy: true
     envVars:

@@ -202,6 +202,48 @@ public class SupabaseTicketStorageService implements TicketStorageService {
     }
 
     @Override
+    public boolean deleteObject(String objectKey) {
+        String cleanKey = sanitizeKey(objectKey);
+        String uri = supabaseUrl + "/storage/v1/object/" + encodeSegment(bucket) + "/" + encodePath(cleanKey);
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++) {
+            try {
+                HttpRequest req = baseRequest(uri)
+                        .timeout(Duration.ofSeconds(15))
+                        .DELETE()
+                        .build();
+                HttpResponse<String> resp = httpClient.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+                int status = resp.statusCode();
+                if (status >= 200 && status < 300) {
+                    return true;
+                }
+                if (status == 404) {
+                    return false;
+                }
+                if (isRetryableStatus(status) && attempt < maxRetries) {
+                    log.warn("Supabase delete transient status {} for {} (attempt {}/{})",
+                            status, cleanKey, attempt, maxRetries);
+                    sleepBackoff(attempt);
+                    continue;
+                }
+                log.warn("Supabase delete failed with HTTP {} for {}: {}", status, cleanKey, safeBody(resp.body()));
+                return false;
+            } catch (IOException e) {
+                if (attempt < maxRetries) {
+                    sleepBackoff(attempt);
+                    continue;
+                }
+                log.warn("Supabase delete failed after {} attempts for {}: {}", maxRetries, cleanKey, e.getMessage());
+                return false;
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return false;
+            }
+        }
+        return false;
+    }
+
+    @Override
     public Optional<String> generatePresignedGetUrl(String objectKey, int expirySeconds) {
         String cleanKey = sanitizeKey(objectKey);
         String uri = supabaseUrl + "/storage/v1/object/sign/" + encodeSegment(bucket) + "/" + encodePath(cleanKey);
